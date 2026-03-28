@@ -1,0 +1,268 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    transition: background-color 0.5s ease;
+    /* 默认浅色变量 */
+    --text-primary: #1a1a1a;
+    --text-secondary: #666666;
+    --text-muted: #999999;
+    --accent: #333333;
+    --hud-bg: rgba(255, 255, 255, 0.85);
+    --track-hover: rgba(0, 0, 0, 0.05);
+    --track-active: rgba(0, 0, 0, 0.1);
+    --progress-bg: rgba(0, 0, 0, 0.15);
+    --progress-fill: #333333;
+    --nav-bg: rgba(0, 0, 0, 0.08);
+    --nav-hover: rgba(0, 0, 0, 0.18);
+    --scroll-thumb: #cccccc;
+}
+
+/* 深色模式变量覆盖 */
+body.dark-theme {
+    --text-primary: #f0f0f0;
+    --text-secondary: #cccccc;
+    --text-muted: #999999;
+    --accent: #ffffff;
+    --hud-bg: rgba(30, 30, 30, 0.85); /* 深色半透明背景 */
+    --track-hover: rgba(255, 255, 255, 0.08);
+    --track-active: rgba(255, 255, 255, 0.15);
+    --progress-bg: rgba(255, 255, 255, 0.2);
+    --progress-fill: #ffffff;
+    --nav-bg: rgba(255, 255, 255, 0.1);
+    --nav-hover: rgba(255, 255, 255, 0.22);
+    --scroll-thumb: #666666;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+/* 导航按钮 - 极简无背景 */
+.nav-btn {
+    width: 60px;
+    height: 100vh;
+    border: none;
+    background: transparent; /* 移除背景 */
+    color: var(--text-primary); /* 跟随主题文字颜色 */
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    opacity: 0.6; /* 默认半透明，降低视觉干扰 */
+}
+
+.nav-btn:hover {
+    opacity: 1; /* 悬停时完全不透明 */
+    color: var(--accent);
+    transform: scale(1.1); /* 轻微放大反馈 */
+}
+
+.nav-btn:active {
+    transform: scale(0.95);
+}
+
+.prev-btn {
+    border-radius: 0 10px 10px 0;
+}
+
+.next-btn {
+    border-radius: 10px 0 0 10px;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    padding: 40px;
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.album-cover {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.album-cover img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: cover;
+    border-radius: 4px;
+    /* 阴影已移除 */
+}
+
+.track-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.album-title {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 30px;
+    color: var(--text-primary);
+    letter-spacing: 2px;
+}
+
+.tracks {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 30px;
+}
+
+.track-item {
+    padding: 15px 20px;
+    margin: 8px 0;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-primary);
+}
+
+.track-item:hover {
+    background: var(--track-hover);
+}
+
+.track-item.active {
+    background: var(--track-active);
+    font-weight: 500;
+}
+
+.track-number {
+    color: var(--text-muted);
+    margin-right: 15px;
+    font-size: 0.9rem;
+    min-width: 25px;
+}
+
+.track-name {
+    flex: 1;
+    color: var(--text-primary);
+}
+
+.track-duration {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    min-width: 40px;
+    text-align: right;
+}
+
+.player-controls {
+    background: var(--hud-bg);
+    padding: 25px;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(128, 128, 128, 0.1);
+}
+
+.progress-container {
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--progress-bg);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--progress-fill);
+    width: 0%;
+    border-radius: 3px;
+    transition: width 0.1s linear;
+}
+
+.time-display {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.control-buttons {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.ctrl-btn {
+    width: 50px;
+    height: 50px;
+    border: 2px solid var(--accent);
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+}
+
+.ctrl-btn:hover {
+    background: var(--accent);
+    color: var(--hud-bg); /* 悬停时文字颜色反转为背景色 */
+}
+
+.current-track {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tracks::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tracks::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.tracks::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 3px;
+}
+
+@media (max-width: 1024px) {
+    .main-content {
+        flex-direction: column;
+        padding: 20px;
+    }
+    .album-cover img {
+        max-height: 50vh;
+    }
+    .nav-btn {
+        width: 40px;
+        font-size: 18px;
+    }
+}

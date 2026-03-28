@@ -1,0 +1,45 @@
+{
+  "albums": [
+    {
+      "id": 1,
+      "title": "EiNsAmKeIt",
+      "cover": "assets/albums/einsamkeit.png",
+      "themeColor": "#ffffff",
+      "tracks": [
+        { "name": "Prelude", "src": "assets/tracks/EiNsAmKeIt/Prelude.mp3" },
+        { "name": "Uprise", "src": "assets/tracks/EiNsAmKeIt/Uprise.mp3" },
+        { "name": "Build()", "src": "assets/tracks/EiNsAmKeIt/Build().mp3" },
+        { "name": "Purity", "src": "assets/tracks/EiNsAmKeIt/Purity.mp3" },
+        { "name": "Return", "src": "assets/tracks/EiNsAmKeIt/Return.mp3" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Lifestream",
+      "cover": "assets/albums/Lifestream.png",
+      "themeColor": "#ffffff",
+      "tracks": [
+        { "name": "_start_", "src": "assets/tracks/Lifestream/_start_.mp3" },
+        { "name": "break", "src": "assets/tracks/Lifestream/break.mp3" },
+        { "name": "another", "src": "assets/tracks/Lifestream/another.mp3" },
+        { "name": "AgAiN", "src": "assets/tracks/Lifestream/AgAiN.mp3" },
+        { "name": "Exist.x", "src": "assets/tracks/Lifestream/Exist.x.mp3" },
+        { "name": "cOntraDiction", "src": "assets/tracks/Lifestream/cOntraDiction.mp3" },
+        { "name": "TCP_connect", "src": "assets/tracks/Lifestream/TCP_connect.mp3" },
+        { "name": "_end_", "src": "assets/tracks/Lifestream/_end_.mp3" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "/root",
+      "cover": "assets/albums/root.png",
+      "themeColor": "#1b1b1b",
+      "tracks": [
+        { "name": "vmlinuz-init", "src": "assets/tracks/root/vmlinuz-init.mp3" },
+        { "name": "userspace", "src": "assets/tracks/root/userspace.mp3" },
+        { "name": "code-oss", "src": "assets/tracks/root/code-oss.mp3" },
+        { "name": "poweroff", "src": "assets/tracks/root/poweroff.mp3" }
+      ]
+    }
+  ]
+}

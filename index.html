@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dysprosium | Music</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="container">
+        <!-- 左侧导航 -->
+        <button class="nav-btn prev-btn" id="prevBtn">&lt;</button>
+        
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 专辑封面 -->
+            <div class="album-cover">
+                <img id="coverImg" src="" alt="Album Cover">
+            </div>
+            
+            <!-- 曲目列表 -->
+            <div class="track-list">
+                <h2 class="album-title" id="albumTitle"></h2>
+                <div class="tracks" id="trackList"></div>
+                
+                <!-- 播放器控制 -->
+                <div class="player-controls">
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="time-display">
+                            <span id="currentTime">0:00</span>
+                            <span id="duration">0:00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-buttons">
+                        <button class="ctrl-btn" id="playBtn">▶</button>
+                    </div>
+                    
+                    <div class="current-track" id="currentTrack"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧导航 -->
+        <button class="nav-btn next-btn" id="nextBtn">&gt;</button>
+    </div>
+    
+    <audio id="audioPlayer"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
