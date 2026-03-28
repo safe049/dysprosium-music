@@ -14,7 +14,7 @@ body {
     --text-secondary: #666666;
     --text-muted: #999999;
     --accent: #333333;
-    --hud-bg: rgba(255, 255, 255, 0.85);
+    --hud-bg: rgba(255, 255, 255, 0);
     --track-hover: rgba(0, 0, 0, 0.05);
     --track-active: rgba(0, 0, 0, 0.1);
     --progress-bg: rgba(0, 0, 0, 0.15);
@@ -30,7 +30,7 @@ body.dark-theme {
     --text-secondary: #cccccc;
     --text-muted: #999999;
     --accent: #ffffff;
-    --hud-bg: rgba(30, 30, 30, 0.85); /* 深色半透明背景 */
+    --hud-bg: rgba(30, 30, 30, 0); /* 深色半透明背景 */
     --track-hover: rgba(255, 255, 255, 0.08);
     --track-active: rgba(255, 255, 255, 0.15);
     --progress-bg: rgba(255, 255, 255, 0.2);
@@ -170,7 +170,7 @@ body.dark-theme {
     padding: 25px;
     border-radius: 8px;
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(128, 128, 128, 0.1);
+    border: 1px solid rgba(128, 128, 128, 0);
 }
 
 .progress-container {
